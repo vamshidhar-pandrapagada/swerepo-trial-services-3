@@ -5,7 +5,21 @@ requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.17.6",
+]
 
 [tool.uv]
 package = false
+
+# swerepo:begin
+[tool.ruff]
+# Locked SeamSpec tests are never linted or reformatted: any edit counts as tampering (SWEREPO-SPEC §6.3).
+extend-exclude = [".seamspec"]
+# line-length: ruff's default
+
+[tool.pytest.ini_options]
+# A summary line for every test that didn't pass.
+addopts = ["-ra"]
+# swerepo:end

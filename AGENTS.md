@@ -20,10 +20,11 @@ These rules apply to every agent and every person working on platform (the SWERe
 ## Commands
 
 - Install: `uv sync`
-- Test: `uv run pytest --ignore=services/orders --ignore=services/payments`
+- Test: `uv run pytest --ignore=services/orders --ignore=services/payments --ignore=services/receipts`
 - Lint: `uv run ruff check --force-exclude <changed .py files>` and `uv run ruff format --check --force-exclude <changed .py files>`
 - In `services/orders`: `uv sync --directory services/orders`, `uv run --directory services/orders pytest`, `uv run --directory services/orders ruff check .` and `uv run --directory services/orders ruff format --check .`
 - In `services/payments`: `uv sync --directory services/payments`, `uv run --directory services/payments pytest`, `uv run --directory services/payments ruff check .` and `uv run --directory services/payments ruff format --check .`
+- In `services/receipts`: `uv sync --directory services/receipts`, `uv run --directory services/receipts pytest`, `uv run --directory services/receipts ruff check .` and `uv run --directory services/receipts ruff format --check .`
 - Check the standard: `swerepo check`
 
 ## Runbooks

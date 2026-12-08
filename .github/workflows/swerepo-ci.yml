@@ -76,7 +76,7 @@ jobs:
           version: "0.9.28"
           python-version: ${{ matrix.python }}
       - run: uv sync --locked
-      - run: uv run pytest --ignore=services/orders --ignore=services/payments
+      - run: uv run pytest --ignore=services/orders --ignore=services/payments --ignore=services/receipts
 
   # macOS minutes cost about ten times more on private repositories: pushes only (spec §6.2).
   test-macos:
@@ -92,7 +92,7 @@ jobs:
           version: "0.9.28"
           python-version: "3.14"
       - run: uv sync --locked
-      - run: uv run pytest --ignore=services/orders --ignore=services/payments
+      - run: uv run pytest --ignore=services/orders --ignore=services/payments --ignore=services/receipts
 
   # A static security audit of every workflow in .github/workflows/.
   workflow-audit:
@@ -404,12 +404,52 @@ jobs:
       - run: uv sync --locked
       - run: uv run pytest
 
+  # The project in services/receipts (spec §11).
+  lint-services-receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: services/receipts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          version: "0.9.28"
+          python-version: "3.14"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+
+  test-services-receipts:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/receipts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          version: "0.9.28"
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run pytest
+
   # The one check a ruleset requires. Every job must succeed, except one skipped by design, which must be
   # skipped: test-macos off pushes, governance and copilot-review off pull requests, dependency-review off
   # pull requests to public repositories. A failed, cancelled or unexpectedly skipped job fails it.
   ci-ok:
     if: always()
-    needs: [lint, test, test-macos, workflow-audit, seamspec, dependency-review, copilot-review, lint-services-orders, test-services-orders, lint-services-payments, test-services-payments]
+    needs: [lint, test, test-macos, workflow-audit, seamspec, dependency-review, copilot-review, lint-services-orders, test-services-orders, lint-services-payments, test-services-payments, lint-services-receipts, test-services-receipts]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

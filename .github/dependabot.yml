@@ -16,6 +16,7 @@ updates:
       - "/"
       - "/services/orders"
       - "/services/payments"
+      - "/services/receipts"
     schedule:
       interval: weekly
     cooldown:

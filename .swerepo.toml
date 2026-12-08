@@ -1,0 +1,197 @@
+# Written by SWERepo (SWEREPO-SPEC §9). Commit this file. Settings may be edited; fingerprints may not.
+standard = 1
+swerepo = "0.3.0.dev0"
+components = ["docs", "agents", "ci", "security", "github", "seamspec"]
+mode = "solo"
+
+[values]
+project = "platform"
+adr_dir = "docs/adr"
+progress_dir = "docs/progress"
+commands = "- Install: `uv sync`\n- Test: `uv run pytest --ignore=services/orders --ignore=services/payments`\n- Lint: `uv run ruff check --force-exclude <changed .py files>` and `uv run ruff format --check --force-exclude <changed .py files>`\n- In `services/orders`: `uv sync --directory services/orders`, `uv run --directory services/orders pytest`, `uv run --directory services/orders ruff check .` and `uv run --directory services/orders ruff format --check .`\n- In `services/payments`: `uv sync --directory services/payments`, `uv run --directory services/payments pytest`, `uv run --directory services/payments ruff check .` and `uv run --directory services/payments ruff format --check .`\n- Check the standard: `swerepo check`"
+test_inline = "`uv run pytest --ignore=services/orders --ignore=services/payments`, `uv run --directory services/orders pytest`, `uv run --directory services/payments pytest`, `uv run ruff check --force-exclude <changed .py files>`, `uv run ruff format --check --force-exclude <changed .py files>`, `uv run --directory services/orders ruff check .`, `uv run --directory services/orders ruff format --check .`, `uv run --directory services/payments ruff check .` and `uv run --directory services/payments ruff format --check .`"
+default_branch = "main"
+python = ["3.12", "3.13", "3.14"]
+ci_install = "uv sync --locked"
+lint = "gradual"
+governance_command = ""
+ci_copilot_review = "true"
+code_owner = "@vamshidhar-pandrapagada"
+
+[agents]
+hosts = ["claude", "cursor", "vscode", "antigravity", "gemini"]
+
+[projects]
+service_docs = true
+listed = ["services/orders", "services/payments"]
+
+[projects.inputs."services/orders"]
+python = ["3.12", "3.13", "3.14"]
+install = "uv sync --locked"
+lint = "ruff"
+linters = []
+
+[projects.inputs."services/payments"]
+python = ["3.12", "3.13", "3.14"]
+install = "uv sync --locked"
+lint = "ruff"
+linters = []
+
+[tools]
+seamspec = "0.1.2"
+
+[github]
+copilot_review = true
+copilot_review_on_push = false
+
+[pr]
+enforce = false
+warn_since = 2026-12-07
+
+[files."docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "6816d6f15688520ba12c86d28a1604ee6a13df48f86696884010e6c4a74f6e05"
+written = "6816d6f15688520ba12c86d28a1604ee6a13df48f86696884010e6c4a74f6e05"
+inputs = {project = "platform"}
+
+[files."docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."services/orders/docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "879a1d8af20977b0f02b915e723cee3c0bd8798ec81e3aacec4c601bcf5781a9"
+written = "879a1d8af20977b0f02b915e723cee3c0bd8798ec81e3aacec4c601bcf5781a9"
+inputs = {project = "services/orders"}
+
+[files."services/orders/docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."services/payments/docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "f51ce55a527c64058207734378755c2297dc02a715b5713c1a400a285739d2ed"
+written = "f51ce55a527c64058207734378755c2297dc02a715b5713c1a400a285739d2ed"
+inputs = {project = "services/payments"}
+
+[files."services/payments/docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."docs/agents/prepare-pr.md"]
+template = "agents/prepare-pr@5"
+rendered = "a0b470ac748d6ad2ef5cbb6f12bf0562842a0d7bd81f49c67f9e69772d1562ab"
+written = "a0b470ac748d6ad2ef5cbb6f12bf0562842a0d7bd81f49c67f9e69772d1562ab"
+inputs = {pr_base = "<default branch>", pr_branch = "never on the default branch", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", spec = "SPEC.md", test_inline = "`uv run pytest --ignore=services/orders --ignore=services/payments`, `uv run --directory services/orders pytest`, `uv run --directory services/payments pytest`, `uv run ruff check --force-exclude <changed .py files>`, `uv run ruff format --check --force-exclude <changed .py files>`, `uv run --directory services/orders ruff check .`, `uv run --directory services/orders ruff format --check .`, `uv run --directory services/payments ruff check .` and `uv run --directory services/payments ruff format --check .`"}
+
+[files."docs/agents/address-review.md"]
+template = "agents/address-review@3"
+rendered = "07402575a2743ac8d57f532803d38c1e601143c5bf56c7c093bd76bccac9dbf3"
+written = "07402575a2743ac8d57f532803d38c1e601143c5bf56c7c093bd76bccac9dbf3"
+inputs = {}
+
+[files."docs/agents/record-adr.md"]
+template = "agents/record-adr@2"
+rendered = "ecc74951dae5ff0c49c8cf8a5efaf0cad6d7a06a16b7c904bd978f03d55f1d70"
+written = "ecc74951dae5ff0c49c8cf8a5efaf0cad6d7a06a16b7c904bd978f03d55f1d70"
+inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here."}
+
+[files."docs/agents/update-spec.md"]
+template = "agents/update-spec@2"
+rendered = "d1910fdda71f05c9db0a83a8d860e5d0692b8462c6346aee0d6f3083bd6c60e1"
+written = "d1910fdda71f05c9db0a83a8d860e5d0692b8462c6346aee0d6f3083bd6c60e1"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", project = "platform", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
+
+[files.".github/workflows/swerepo-ci.yml"]
+template = "ci/workflow@4"
+rendered = "61dc6ba9462fa23f3846b5ed9b2039972896d6fc5a07359ed5ff65181bc78d73"
+written = "61dc6ba9462fa23f3846b5ed9b2039972896d6fc5a07359ed5ff65181bc78d73"
+inputs = {copilot_review = "true", default_branch = "main", install = "uv sync --locked", lint = "gradual", linters = "", projects = "[{\"folder\":\"services/orders\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]},{\"folder\":\"services/payments\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]}]", python = "3.12,3.13,3.14", seamspec = "0.1.2", swerepo = ""}
+
+[files.".github/swerepo/ruleset.json"]
+template = "github/ruleset@3"
+rendered = "8fc336a9bf569e6ed67a601b675cfac74d3fedd7d7b38fe9d06e3252b289c0a1"
+written = "8fc336a9bf569e6ed67a601b675cfac74d3fedd7d7b38fe9d06e3252b289c0a1"
+inputs = {code_owner = "@vamshidhar-pandrapagada", copilot_review = "true", delete_branch_on_merge = "false", extra_checks = "[]", merge_methods = "squash", merge_refs = "[]", mode = "solo", review_on_push = "false", squash_refs = "[\"~DEFAULT_BRANCH\"]"}
+
+[files.".github/swerepo/repo-settings.json"]
+template = "github/repo-settings@2"
+rendered = "e6157b3d8edfb83bd5ab53d25e0d0ea01f3dcff9e08e32432a1dcbd6dac35f5e"
+written = "e6157b3d8edfb83bd5ab53d25e0d0ea01f3dcff9e08e32432a1dcbd6dac35f5e"
+inputs = {code_owner = "@vamshidhar-pandrapagada", copilot_review = "true", delete_branch_on_merge = "false", extra_checks = "[]", merge_methods = "squash", merge_refs = "[]", mode = "solo", review_on_push = "false", squash_refs = "[\"~DEFAULT_BRANCH\"]"}
+
+[files.".github/copilot-instructions.md"]
+template = "github/copilot-instructions@2"
+rendered = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
+written = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md"}
+
+[files.".github/dependabot.yml"]
+template = "github/dependabot@3"
+rendered = "6aeb00ba0fb5d2c7d52b0ac79c4424b39c61380bda66481ffeab63edc47178e4"
+written = "6aeb00ba0fb5d2c7d52b0ac79c4424b39c61380bda66481ffeab63edc47178e4"
+inputs = {pip = "[]", uv = "[\"/\",\"/services/orders\",\"/services/payments\"]"}
+
+[files.".github/pull_request_template.md"]
+template = "github/pr-template@2"
+rendered = "2eeedead5d1b3e10e31879301381b2354d51ef65ff80e5ef435c0b7e76ea96cc"
+written = "2eeedead5d1b3e10e31879301381b2354d51ef65ff80e5ef435c0b7e76ea96cc"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md", test_command = "uv run pytest --ignore=services/orders --ignore=services/payments"}
+
+[blocks."AGENTS.md"]
+template = "agents/block@5"
+rendered = "8ed7512096746d01a266bced2673f66d3a2f4a34474c783c39a8f7bf7360227b"
+written = "8ed7512096746d01a266bced2673f66d3a2f4a34474c783c39a8f7bf7360227b"
+inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here.", branch_rule = "Never push to the default branch: one branch and one pull request per piece of work.", commands = "- Install: `uv sync`\n- Test: `uv run pytest --ignore=services/orders --ignore=services/payments`\n- Lint: `uv run ruff check --force-exclude <changed .py files>` and `uv run ruff format --check --force-exclude <changed .py files>`\n- In `services/orders`: `uv sync --directory services/orders`, `uv run --directory services/orders pytest`, `uv run --directory services/orders ruff check .` and `uv run --directory services/orders ruff format --check .`\n- In `services/payments`: `uv sync --directory services/payments`, `uv run --directory services/payments pytest`, `uv run --directory services/payments ruff check .` and `uv run --directory services/payments ruff format --check .`\n- Check the standard: `swerepo check`", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", project = "platform", read_where = " Working in a listed service, also read its own progress, its spec and its ADR index (`swerepo progress --scope <service>` shows its progress and where it is).", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
+
+[blocks."CLAUDE.md"]
+template = "agents/claude@1"
+rendered = "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+written = "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+inputs = {}
+
+[blocks."GEMINI.md"]
+template = "agents/gemini@1"
+rendered = "43dca72e73e2b799d5a93075eef031b4279518e5d6336627e6d3fd95d35eabf1"
+written = "43dca72e73e2b799d5a93075eef031b4279518e5d6336627e6d3fd95d35eabf1"
+inputs = {}
+
+[blocks."pyproject.toml"]
+template = "ci/pyproject@1"
+rendered = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+written = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+inputs = {pytest = "true", ruff = "true", ruff_line_length = ""}
+
+[blocks."services/orders/pyproject.toml"]
+template = "ci/pyproject@1"
+rendered = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+written = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+inputs = {pytest = "true", ruff = "true", ruff_line_length = ""}
+
+[blocks."services/payments/pyproject.toml"]
+template = "ci/pyproject@1"
+rendered = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+written = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+inputs = {pytest = "true", ruff = "true", ruff_line_length = ""}
+
+[blocks.".gitignore"]
+template = "security/gitignore@2"
+rendered = "0322b81864cd78e3752ac852f5f326a2c6adff7bd8600df1ea485777c07f7461"
+written = "0322b81864cd78e3752ac852f5f326a2c6adff7bd8600df1ea485777c07f7461"
+inputs = {}
+
+[blocks.".github/CODEOWNERS"]
+template = "github/codeowners@1"
+rendered = "3dce1f6dc1fabec326a86142940e7ce121bb5289403de5126ae7b271eec9d457"
+written = "3dce1f6dc1fabec326a86142940e7ce121bb5289403de5126ae7b271eec9d457"
+inputs = {lines = "/.github/            @vamshidhar-pandrapagada\n/.swerepo.toml       @vamshidhar-pandrapagada\n/AGENTS.md           @vamshidhar-pandrapagada\n/CLAUDE.md           @vamshidhar-pandrapagada\n/docs/adr/           @vamshidhar-pandrapagada\n/docs/agents/        @vamshidhar-pandrapagada\n/.seamspec/          @vamshidhar-pandrapagada\n/docs/EARNED_SPEC.md @vamshidhar-pandrapagada"}
+
+[seamspec]
+hosts = ["cursor", "vscode", "antigravity"]
+initialised = "0.1.2"
